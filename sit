@@ -1,0 +1,1811 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexova Studio | معرض الأعمال والمساحة الشخصية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo, Tajawal & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[130] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Ambient Dynamic Glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div id="glow-1" class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-[130px] transition-colors duration-500"></div>
+    <div id="glow-2" class="absolute top-1/2 -left-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-[130px] transition-colors duration-500"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#060913]/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        
+        <!-- Brand / Freelancer Name -->
+        <button onclick="switchMainView('public')" class="flex items-center gap-3 text-right group focus:outline-none shrink-0">
+          <div id="nav-avatar-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg overflow-hidden">
+            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+          </div>
+          <div>
+            <span id="nav-brand-name" class="font-extrabold text-lg sm:text-xl tracking-tight block leading-none">Nexova Studio</span>
+            <span id="nav-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">تصميم مواقع • مونتاج • شعارات</span>
+          </div>
+        </button>
+
+        <!-- Public Nav Links -->
+        <nav id="public-nav-links" class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600 dark:text-slate-300">
+          <a href="#about-hero" class="hover:text-indigo-500 transition">عني</a>
+          <a href="#services-section" class="hover:text-indigo-500 transition">خدماتي</a>
+          <a href="#portfolio-section" class="hover:text-indigo-500 transition">أعمالي</a>
+          <a href="#packages-section" class="hover:text-indigo-500 transition">الباقات</a>
+          <a href="#inquiry-section" class="hover:text-indigo-500 transition">تواصل معي</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Instagram Quick Button -->
+          <a id="nav-ig-btn" href="https://instagram.com/nexova_2026" target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-pink-500/10 hover:text-pink-500 border border-slate-200 dark:border-slate-700/80 text-xs font-bold transition">
+            <i class="fa-brands fa-instagram text-pink-500 text-base"></i>
+            <span id="nav-ig-handle" class="font-en">@nexova_2026</span>
+          </a>
+
+          <!-- My Personal Workspace / Admin Dashboard Button -->
+          <button id="workspace-toggle-btn" onclick="handleWorkspaceAccess()"
+                  class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-600/25 flex items-center gap-2 transition">
+            <i id="workspace-lock-icon" class="fa-solid fa-lock"></i>
+            <span id="workspace-btn-label">مساحتي الشخصية</span>
+            <span id="unread-inquiries-badge" class="hidden bg-rose-500 text-white font-en text-[10px] px-1.5 py-0.5 rounded-full animate-pulse">0</span>
+          </button>
+
+          <!-- Theme Switcher -->
+          <button onclick="toggleTheme()" aria-label="تبديل المظهر"
+                  class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700/80 transition shrink-0">
+            <i id="theme-icon" class="fa-solid fa-sun"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW A: PUBLIC PORTFOLIO VIEW (واجهة البورتفوليو العامة)              -->
+  <!-- ===================================================================== -->
+  <main id="public-portfolio-view" class="relative z-10 flex-1">
+
+    <!-- 1. HERO SECTION -->
+    <section id="about-hero" class="pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Text & Bio -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+            <div id="hero-badge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span id="hero-availability">متاح حالياً لاستقبال مشاريع جديدة</span>
+            </div>
+
+            <h1 id="hero-title" class="text-3xl sm:text-5xl font-black leading-[1.25] text-slate-900 dark:text-white">
+              مصمم مواقع ويب ومتاجر إلكترونية | مونتير فيديو إعلاني | مصمم شعارات
+            </h1>
+
+            <p id="hero-bio" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              أساعد أصحاب المشاريع والمتاجر الإلكترونية وصنّاع المحتوى على بناء حضور رقمي متكامل يجذب العملاء ويضاعف المبيعات — بدءاً من تصميم الشعار والهوية، مروراً ببناء متجرك السريع، وصولاً إلى صناعة فيديوهات إعلانية تخطف الأنظار.
+            </p>
+
+            <!-- Direct Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="#inquiry-section" id="hero-primary-btn"
+                 class="px-7 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-xl transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>اطلب مشروعك الآن</span>
+              </a>
+              <a id="hero-ig-btn" href="https://instagram.com/nexova_2026" target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
+                <span>إنستغرام</span>
+              </a>
+              <a id="hero-wa-btn" href="https://wa.me/213550262026" target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-4 rounded-2xl bg-emerald-600/10 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/25 font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>واتساب</span>
+              </a>
+            </div>
+
+            <!-- Dynamic Quick Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-slate-200/80 dark:border-slate-800/80">
+              <div>
+                <span id="stat-projects" class="font-en font-black text-2xl sm:text-3xl text-indigo-500 block">+40</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold">مشروع منجز</span>
+              </div>
+              <div>
+                <span id="stat-clients" class="font-en font-black text-2xl sm:text-3xl text-cyan-500 block">+28</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold">عميل سعيد</span>
+              </div>
+              <div>
+                <span id="stat-years" class="font-en font-black text-2xl sm:text-3xl text-emerald-500 block">+3</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold">سنوات خبرة</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md rounded-3xl p-6 bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5">
+              <div class="flex items-center gap-4">
+                <img id="hero-profile-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+                     onerror="this.src='https://placehold.co/200x200/4f46e5/ffffff?text=NX'"
+                     alt="صورة الملف الشخصي" class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-500 shadow-md shrink-0" />
+                <div>
+                  <h2 id="card-brand-name" class="text-xl font-black">Nexova Studio</h2>
+                  <p id="card-role-label" class="text-xs text-indigo-500 font-bold mt-0.5">مبدع رقمي ومطور حلول تجارية</p>
+                  <span id="card-ig-display" class="inline-block mt-1.5 text-xs font-en text-slate-500">@nexova_2026</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-3">
+                  <i class="fa-solid fa-laptop-code text-indigo-500 text-lg"></i>
+                  <div>
+                    <h4 class="font-extrabold text-xs">تصميم المواقع والمتاجر الإلكترونية</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">واجهات سريعة، لوحات تحكم، وتجربة شراء سلسة.</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center gap-3">
+                  <i class="fa-solid fa-film text-cyan-500 text-lg"></i>
+                  <div>
+                    <h4 class="font-extrabold text-xs">مونتاج الفيديو الإعلاني (Reels & Ads)</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">نصوص متحركة، مؤثرات صوتية، وإيقاع عالي الجذب.</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3">
+                  <i class="fa-solid fa-pen-nib text-emerald-500 text-lg"></i>
+                  <div>
+                    <h4 class="font-extrabold text-xs">تصميم الشعارات والهويات البصرية</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">شعارات نظيفة وعصرية تبني هوية لا تُنسى.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THREE PILLARS SERVICES OVERVIEW -->
+    <section id="services-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-extrabold">تخصصاتي الأساسية</span>
+        <h2 class="text-2xl sm:text-4xl font-black">كل ما يحتاجه مشروعك الرقمي في مكان واحد</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl p-7 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <h3 class="text-xl font-black">المواقع والمتاجر الإلكترونية</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            بناء متاجر إلكترونية متكاملة وصفحات هبوط سريعة التصفح على الهواتف، مزودة بلوحات تحكم لإدارة المنتجات والطلبات بسهولة تامة.
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-7 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-clapperboard"></i>
+          </div>
+          <h3 class="text-xl font-black">مونتاج الفيديو الإعلاني (Reels)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            تحرير مقاطع الفيديو القصيرة والإعلانات الترويجية بأسلوب حديث يشمل تحريك النصوص (Captions)، الهندسة الصوتية، وتصحيح الألوان.
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-7 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-bezier-curve"></i>
+          </div>
+          <h3 class="text-xl font-black">تصميم الشعارات والهوية البصرية</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            ابتكار شعارات احترافية متوازنة (Minimalist) وتحديد لوحة الألوان والخطوط لتعزيز ثقة العملاء بعلامتك التجارية على جميع المنصات.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PORTFOLIO GALLERY -->
+    <section id="portfolio-section" class="py-16 bg-slate-100/80 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-500 text-xs font-extrabold">معرض الأعمال</span>
+            <h2 class="text-2xl sm:text-4xl font-black mt-2">نماذج مختارة من أعمالي</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر التخصص لتصفية المشاريع ومعاينة التفاصيل أو تشغيل الفيديو.</p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-2">
+            <button onclick="setPortfolioFilter('all')" data-filter="all"
+                    class="port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-md transition shrink-0">
+              الكل
+            </button>
+            <button onclick="setPortfolioFilter('web')" data-filter="web"
+                    class="port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition shrink-0">
+              <i class="fa-solid fa-globe ml-1 text-indigo-500"></i> مواقع ومتاجر
+            </button>
+            <button onclick="setPortfolioFilter('video')" data-filter="video"
+                    class="port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition shrink-0">
+              <i class="fa-solid fa-video ml-1 text-cyan-500"></i> مونتاج فيديو
+            </button>
+            <button onclick="setPortfolioFilter('logo')" data-filter="logo"
+                    class="port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition shrink-0">
+              <i class="fa-solid fa-pen-nib ml-1 text-emerald-500"></i> شعارات
+            </button>
+          </div>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div id="public-portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDITABLE PACKAGES & PRICING SECTION -->
+    <section id="packages-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-extrabold">الباقات والأسعار</span>
+        <h2 class="text-2xl sm:text-4xl font-black">باقات مصممة لتناسب احتياجات مشروعك</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">اختر الباقة المناسبة وسنبدأ العمل فوراً.</p>
+      </div>
+
+      <div id="public-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Injected dynamically -->
+      </div>
+    </section>
+
+    <!-- 5. CLIENT INQUIRY / ORDER FORM (يرسل الطلب مباشرة إلى لوحة التحكم) -->
+    <section id="inquiry-section" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-6 sm:p-10 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div class="text-center mb-8 space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-extrabold">ابدأ مشروعك اليوم</span>
+          <h2 class="text-2xl sm:text-3xl font-black">اطلب خدمتك الآن</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">املأ النموذج ليصل طلبك مباشرة إلى لوحة الإدارة الخاصة بي، أو تواصل فوراً عبر إنستغرام وواتساب.</p>
+        </div>
+
+        <form onsubmit="submitClientInquiry(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">الاسم الكامل أو اسم المشروع *</label>
+              <input id="inq-name" type="text" required placeholder="مثال: متجر Nexova"
+                     class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">نوع الخدمة أو الباقة المطلوبة *</label>
+              <select id="inq-service" required
+                      class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="تصميم متجر إلكتروني / موقع ويب">🌐 تصميم متجر إلكتروني / موقع ويب</option>
+                <option value="مونتاج فيديو إعلاني / Reels">🎬 مونتاج فيديو إعلاني / Reels</option>
+                <option value="تصميم شعار وهوية بصرية">🎨 تصميم شعار وهوية بصرية</option>
+                <option value="باقة متكاملة (متجر + شعار + فيديو)">🚀 باقة متكاملة (متجر + شعار + فيديو)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">رقم الهاتف / واتساب *</label>
+              <input id="inq-phone" type="tel" required placeholder="0550 00 00 00"
+                     class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" dir="ltr" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">حساب إنستغرام أو البريد (اختياري)</label>
+              <input id="inq-social" type="text" placeholder="@username"
+                     class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" dir="ltr" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">تفاصيل المشروع المطلوب *</label>
+            <textarea id="inq-details" rows="3" required placeholder="اشرح باختصار فكرة مشروعك، الألوان المفضلة، أو عدد الفيديوهات المطلوبة..."
+                      class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <button type="submit" id="inq-submit-btn"
+                    class="sm:col-span-2 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>إرسال الطلب مباشرة</span>
+            </button>
+            <button type="button" onclick="sendInquiryDirectInstagram()"
+                    class="py-4 px-5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 hover:opacity-95 transition">
+              <i class="fa-brands fa-instagram text-lg"></i>
+              <span>عبر إنستغرام</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#04070f] border-t border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-right">
+          <span id="footer-brand" class="font-extrabold text-lg">Nexova Studio</span>
+          <p class="text-xs text-slate-500 mt-0.5">جميع الحقوق محفوظة &copy; <span class="font-en">2026</span></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="footer-ig-link" href="https://instagram.com/nexova_2026" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-xl bg-pink-500/10 text-pink-500 hover:bg-pink-500 hover:text-white text-xs font-bold transition flex items-center gap-2">
+            <i class="fa-brands fa-instagram"></i>
+            <span id="footer-ig-text" class="font-en">@nexova_2026</span>
+          </a>
+          <button onclick="handleWorkspaceAccess()"
+                  class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-500 text-xs font-bold transition">
+            مساحتي الشخصية
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW B: FULL PERSONAL WORKSPACE & MANAGEMENT DASHBOARD                -->
+  <!-- ===================================================================== -->
+  <section id="workspace-dashboard-view" class="hidden relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    
+    <!-- Workspace Top Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-500 text-xs font-extrabold">مساحة العمل الشخصية</span>
+          <span class="text-xs text-slate-400">حفظ تلقائي فوري</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black mt-1.5">لوحة التحكم وإدارة البورتفوليو</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="switchMainView('public')"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <i class="fa-solid fa-eye"></i>
+          <span>معاينة الموقع العام</span>
+        </button>
+        <button onclick="lockWorkspace()"
+                class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-500 text-xs sm:text-sm font-bold flex items-center gap-2 border border-rose-500/20 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid Layout (Sidebar + Content Area) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-3 space-y-1.5 shadow-sm lg:sticky lg:top-24">
+        <button onclick="switchDashTab('overview')" id="dtab-overview"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 text-white transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-chart-pie w-4"></i> نظرة عامة</span>
+        </button>
+        <button onclick="switchDashTab('profile')" id="dtab-profile"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-pen w-4"></i> الملف الشخصي والهوية</span>
+        </button>
+        <button onclick="switchDashTab('projects')" id="dtab-projects"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-briefcase w-4"></i> إدارة معرض الأعمال</span>
+          <span id="side-count-projects" class="font-en text-xs px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700">0</span>
+        </button>
+        <button onclick="switchDashTab('packages')" id="dtab-packages"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-tags w-4"></i> الخدمات والباقات</span>
+          <span id="side-count-packages" class="font-en text-xs px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700">0</span>
+        </button>
+        <button onclick="switchDashTab('inquiries')" id="dtab-inquiries"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-inbox w-4"></i> طلبات العملاء</span>
+          <span id="side-count-inquiries" class="font-en text-xs px-2 py-0.5 rounded-lg bg-rose-500 text-white">0</span>
+        </button>
+        <button onclick="switchDashTab('backup')" id="dtab-backup"
+                class="dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved w-4"></i> الإعدادات والنسخ الاحتياطي</span>
+        </button>
+      </aside>
+
+      <!-- Main Dashboard Content Panels -->
+      <div class="lg:col-span-9 space-y-6">
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="dpanel-overview" class="dash-panel space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-500">إجمالي المشاريع بالمعرض</span>
+              <p id="ov-total-projects" class="text-3xl font-black font-en mt-1 text-indigo-500">0</p>
+            </div>
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-500">الباقات المعروضة</span>
+              <p id="ov-total-packages" class="text-3xl font-black font-en mt-1 text-cyan-500">0</p>
+            </div>
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-500">إجمالي طلبات العملاء</span>
+              <p id="ov-total-inquiries" class="text-3xl font-black font-en mt-1">0</p>
+            </div>
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-500">طلبات جديدة بانتظار الرد</span>
+              <p id="ov-new-inquiries" class="text-3xl font-black font-en mt-1 text-rose-500">0</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="font-black text-lg">اختصارات سريعة لإدارة عملك</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="switchDashTab('projects'); openProjectFormModal();"
+                      class="p-4 rounded-2xl bg-indigo-500/10 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white border border-indigo-500/20 font-bold text-sm flex items-center gap-3 transition">
+                <i class="fa-solid fa-plus-circle text-xl"></i>
+                <span>إضافة عمل جديد للمعرض</span>
+              </button>
+              <button onclick="switchDashTab('packages'); openPackageFormModal();"
+                      class="p-4 rounded-2xl bg-cyan-500/10 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-400 hover:text-white border border-cyan-500/20 font-bold text-sm flex items-center gap-3 transition">
+                <i class="fa-solid fa-tag text-xl"></i>
+                <span>إضافة باقة خدمات جديدة</span>
+              </button>
+              <button onclick="switchDashTab('inquiries')"
+                      class="p-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/20 font-bold text-sm flex items-center gap-3 transition">
+                <i class="fa-solid fa-inbox text-xl"></i>
+                <span>مراجعة طلبات الزبائن</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PROFILE & BRAND IDENTITY -->
+        <div id="dpanel-profile" class="dash-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <h3 class="text-xl font-black mb-1">تعديل الملف الشخصي والهوية البصرية</h3>
+          <p class="text-xs text-slate-500 mb-6">تُحفظ التعديلات وتظهر مباشرة في واجهة البورتفوليو العامة.</p>
+
+          <form onsubmit="saveProfileForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">الاسم الشخصي أو اسم الاستوديو *</label>
+                <input id="pf-brand-name" type="text" required
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">المسمى الفرعي في الشريط العلوي</label>
+                <input id="pf-subtitle" type="text" required
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">العنوان الرئيسي (Hero Headline) *</label>
+              <input id="pf-headline" type="text" required
+                     class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">النبذة التعريفية (Bio) *</label>
+              <textarea id="pf-bio" rows="3" required
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            </div>
+
+            <!-- Profile Photo Upload / URL -->
+            <div>
+              <label class="block text-xs font-bold mb-1.5">الصورة الشخصية أو الشعار (رابط أو رفع من جهازك)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="pf-avatar" type="text" placeholder="https://..."
+                       class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-en" dir="ltr" />
+                <label class="px-4 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 border border-indigo-500/20 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>رفع صورة</span>
+                  <input type="file" accept="image/*" onchange="compressAndSetImage(event, 'pf-avatar')" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Stats & Accent Theme Color -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div>
+                <label class="block text-xs font-bold mb-1">المشاريع المنجزة</label>
+                <input id="pf-stat-projects" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">العملاء السعداء</label>
+                <input id="pf-stat-clients" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">سنوات الخبرة</label>
+                <input id="pf-stat-years" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">اللون الرئيسي للموقع</label>
+                <select id="pf-accent" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                  <option value="indigo">نيلي ملكي (Indigo)</option>
+                  <option value="cyan">أزرق سماوي (Cyan)</option>
+                  <option value="emerald">أخضر زمردي (Emerald)</option>
+                  <option value="rose">وردي عصري (Rose)</option>
+                  <option value="amber">ذهبي فاخر (Amber)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-3">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition">
+                <i class="fa-solid fa-check ml-1"></i> حفظ وتحديث الملف الشخصي
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: PORTFOLIO PROJECTS MANAGEMENT -->
+        <div id="dpanel-projects" class="dash-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-black">إدارة معرض الأعمال</h3>
+              <p class="text-xs text-slate-500">أضف مواقعك، فيديوهات المونتاج، أو شعاراتك المصممة مع صور وروابط معاينة.</p>
+            </div>
+            <button onclick="openProjectFormModal()"
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span>إضافة مشروع جديد</span>
+            </button>
+          </div>
+          <div id="dash-projects-list" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 4: SERVICES & PACKAGES MANAGEMENT -->
+        <div id="dpanel-packages" class="dash-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-black">إدارة الخدمات والباقات</h3>
+              <p class="text-xs text-slate-500">تحكم في أسماء الباقات، الأسعار، والمميزات المعروضة للزبائن.</p>
+            </div>
+            <button onclick="openPackageFormModal()"
+                    class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span>إضافة باقة جديدة</span>
+            </button>
+          </div>
+          <div id="dash-packages-list" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 5: CLIENT INQUIRIES / ORDERS -->
+        <div id="dpanel-inquiries" class="dash-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="text-xl font-black">طلبات العملاء الواردة</h3>
+            <p class="text-xs text-slate-500">جميع الطلبات المرسلة من نموذج الموقع تظهر هنا لإدارتها ومتابعتها.</p>
+          </div>
+          <div id="dash-inquiries-list" class="p-6 space-y-4">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 6: CONTACT SETTINGS, PASSWORD & BACKUP -->
+        <div id="dpanel-backup" class="dash-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-8">
+          <form onsubmit="saveContactAndSecurity(event)" class="space-y-4">
+            <h3 class="text-xl font-black">إعدادات التواصل وكلمة مرور الإدارة</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">حساب إنستغرام (بدون @)</label>
+                <input id="sec-ig" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">رقم واتساب الدولي (مثال: 213550000000)</label>
+                <input id="sec-wa" type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" dir="ltr" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">البريد الإلكتروني للتواصل</label>
+                <input id="sec-email" type="email" placeholder="contact@nexova.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">كلمة مرور لوحة التحكم *</label>
+                <input id="sec-password" type="text" required minlength="4" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en font-bold" dir="ltr" />
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">
+              حفظ الإعدادات
+            </button>
+          </form>
+
+          <!-- JSON Backup & Restore -->
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <h4 class="font-black text-base">النسخ الاحتياطي ونقل البيانات (JSON)</h4>
+            <p class="text-xs text-slate-500">احفظ نسخة من جميع مشاريعك وباقاتك وإعداداتك كملف JSON أو استعدها في أي وقت.</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="exportAllDataJSON()"
+                      class="px-4 py-2.5 rounded-xl bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-500 border border-emerald-500/20 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-download"></i>
+                <span>تصدير نسخة احتياطية (JSON)</span>
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 transition">
+                <i class="fa-solid fa-upload text-indigo-500"></i>
+                <span>استيراد ملف JSON</span>
+                <input type="file" accept=".json" onchange="importAllDataJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetToFactoryDefaults()"
+                      class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>إعادة ضبط البيانات الافتراضية</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS (LOGIN, ADD/EDIT PROJECT, ADD/EDIT PACKAGE, MEDIA PREVIEW)     -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal 1: Workspace Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+            <i class="fa-solid fa-lock text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base">دخول المساحة الشخصية</h3>
+            <p class="text-[11px] text-slate-500">لوحة التحكم الكاملة في البورتفوليو</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-rose-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="submitWorkspaceLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+          <input id="login-pass-input" type="password" required placeholder="••••••••"
+                 class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-en text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500" dir="ltr" />
+          <p class="text-[11px] text-slate-400 mt-1.5 text-center">كلمة المرور الافتراضية: <span class="font-en font-bold text-indigo-400">admin2026</span></p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg">
+          دخول لوحة الإدارة
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add / Edit Portfolio Project Modal -->
+  <div id="project-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="proj-modal-heading" class="text-lg font-black">إضافة مشروع جديد إلى المعرض</h3>
+        <button onclick="closeProjectFormModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-rose-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveProjectItem(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="edit-proj-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">عنوان المشروع *</label>
+            <input id="pj-title" type="text" required placeholder="مثال: متجر Nexova للهواتف"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">التخصص / القسم *</label>
+            <select id="pj-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+              <option value="web">🌐 مواقع ومتاجر إلكترونية</option>
+              <option value="video">🎬 مونتاج فيديو (Reels / Ads)</option>
+              <option value="logo">🎨 شعارات وهويات بصرية</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">وصف المشروع *</label>
+          <textarea id="pj-desc" rows="2" required placeholder="اشرح مميزات العمل والأدوات المستخدمة..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">صورة الغلاف (رابط أو رفع صورة من جهازك)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="pj-image" type="text" placeholder="https://..."
+                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-en" dir="ltr" />
+            <label class="px-4 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 border border-indigo-500/20 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shrink-0">
+              <i class="fa-solid fa-image"></i>
+              <span>رفع صورة</span>
+              <input type="file" accept="image/*" onchange="compressAndSetImage(event, 'pj-image')" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">رابط المعاينة الحية أو الفيديو (اختياري)</label>
+            <input id="pj-link" type="url" placeholder="https://youtube.com/... أو رابط الموقع"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-en" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">وسوم / مهارات (افصل بينها بفاصلة)</label>
+            <input id="pj-tags" type="text" placeholder="HTML, Reels, Logo Design"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-en" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="closeProjectFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">حفظ المشروع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add / Edit Service Package Modal -->
+  <div id="package-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="pkg-modal-heading" class="text-lg font-black">إضافة / تعديل باقة خدمات</h3>
+        <button onclick="closePackageFormModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-rose-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="savePackageItem(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="edit-pkg-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم الباقة *</label>
+            <input id="pk-title" type="text" required placeholder="مثال: باقة المتجر الإلكتروني"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">السعر (أو نص السعر) *</label>
+            <input id="pk-price" type="text" required placeholder="مثال: 15,000 د.ج / 50$"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">وصف قصير للباقة</label>
+            <input id="pk-subtitle" type="text" placeholder="مثالية لأصحاب المتاجر..."
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">تمييز الباقة كـ "الأكثر طلباً"؟</label>
+            <select id="pk-featured" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="false">باقة عادية</option>
+              <option value="true">⭐ باقة مميزة (الأكثر طلباً)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">مميزات الباقة (اكتب كل ميزة في سطر جديد) *</label>
+          <textarea id="pk-features" rows="4" required placeholder="تصميم متجاوب مع جميع الشاشات&#10;لوحة تحكم كاملة لإدارة المنتجات&#10;ربط مباشر بحساب إنستغرام"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="closePackageFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold">حفظ الباقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Media & Project Preview Modal (يدعم تشغيل يوتيوب أو معاينة الروابط) -->
+  <div id="media-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div id="media-preview-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & LOCALSTORAGE STATE ENGINE                         -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'nexova_freelancer_os_v1';
+
+    const DEFAULT_STATE = {
+      profile: {
+        brandName: 'Nexova Studio',
+        subtitle: 'تصميم مواقع • مونتاج • شعارات',
+        headline: 'مصمم مواقع ويب ومتاجر إلكترونية | مونتير فيديو إعلاني | مصمم شعارات',
+        bio: 'أساعد أصحاب المشاريع والمتاجر الإلكترونية وصنّاع المحتوى على بناء حضور رقمي متكامل يجذب العملاء ويضاعف المبيعات — بدءاً من تصميم الشعار والهوية، مروراً ببناء متجرك السريع، وصولاً إلى صناعة فيديوهات إعلانية تخطف الأنظار.',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+        statProjects: '+40',
+        statClients: '+28',
+        statYears: '+3',
+        accent: 'indigo'
+      },
+      contact: {
+        instagram: 'nexova_2026',
+        whatsapp: '213550262026',
+        email: 'hello@nexova.studio',
+        adminPassword: 'admin2026'
+      },
+      projects: [
+        {
+          id: 'prj-1',
+          category: 'web',
+          title: 'متجر Nexova لبيع الهواتف الذكية',
+          description: 'متجر إلكتروني احترافي باللغة العربية مع سلة مشتريات، تصفية حسب الماركة، ربط مباشر مع إنستغرام، ولوحة تحكم شاملة لإدارة الهواتف والطلبات.',
+          image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80',
+          link: 'https://instagram.com/nexova_2026',
+          tags: ['E-Commerce', 'Dashboard', 'Tailwind', 'RTL']
+        },
+        {
+          id: 'prj-2',
+          category: 'video',
+          title: 'مونتاج إعلان Reels لهواتف الفئة الرائدة',
+          description: 'فيديو إعلاني سريع الإيقاع مصمم لإنستغرام وتيك توك، يتضمن تحريك نصوص ديناميكية (Captions)، مؤثرات صوتية SFX، وتصحيح ألوان احترافي.',
+          image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+          link: 'https://www.youtube.com/watch?v=DK41Sn6iKeE',
+          tags: ['Reels', 'Sound Design', 'Motion Captions']
+        },
+        {
+          id: 'prj-3',
+          category: 'logo',
+          title: 'شعار وهوية علامة Nexova Tech',
+          description: 'تصميم شعار هندسي نظيف (Minimalist) يرمز للسرعة والتقنية مع لوحة ألوان متناسقة للمتجر الإلكتروني وحسابات التواصل الاجتماعي.',
+          image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80',
+          link: 'https://instagram.com/nexova_2026',
+          tags: ['Logo Design', 'Brand Identity', 'Vector']
+        },
+        {
+          id: 'prj-4',
+          category: 'web',
+          title: 'صفحة هبوط سريعة لحملات الإعلانات',
+          description: 'صفحة هبوط مخصصة لإعلانات إنستغرام الممولة تتيح للعميل طلب المنتج في 20 ثانية فقط لرفع معدل التحويل والمبيعات.',
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+          link: 'https://instagram.com/nexova_2026',
+          tags: ['Landing Page', 'High Conversion', 'Mobile First']
+        }
+      ],
+      packages: [
+        {
+          id: 'pkg-1',
+          title: 'باقة مونتاج الفيديوهات (Reels)',
+          price: '6,000 د.ج / 25$',
+          subtitle: 'مثالية لصناع المحتوى والصفحات التجارية',
+          featured: false,
+          features: [
+            '4 فيديوهات Reels أو TikTok احترافية',
+            'كتابة نصوص متحركة (Captions) جذابة',
+            'هندسة صوتية ومؤثرات SFX عالية الجودة',
+            'تسليم سريع بدقة Full HD / 4K'
+          ]
+        },
+        {
+          id: 'pkg-2',
+          title: 'باقة الانطلاق الشاملة (3 في 1)',
+          price: '18,000 د.ج / 75$',
+          subtitle: 'الحل المتكامل لبناء علامتك وبدء البيع فوراً',
+          featured: true,
+          features: [
+            'متجر إلكتروني كامل (مثل نموذج Nexova)',
+            'لوحة تحكم لإدارة المنتجات والأسعار بسهولة',
+            'تصميم شعار (Logo) احترافي مع ملفات كاملة',
+            'فيديو إعلاني ترويجي لإطلاق المتجر',
+            'ربط مباشر مع حسابك على إنستغرام وواتساب'
+          ]
+        },
+        {
+          id: 'pkg-3',
+          title: 'باقة الشعار والهوية البصرية',
+          price: '5,000 د.ج / 20$',
+          subtitle: 'انطباع أول احترافي لا يُنسى لمشروعك',
+          featured: false,
+          features: [
+            'تصميم شعار عصري (نموذجان للاختيار)',
+            'تحديد لوحة الألوان والخطوط الرسمية',
+            'صورة بروفايل وأيقونات هايلايت إنستغرام',
+            'تسليم الملفات بصيغ PNG, SVG, PDF'
+          ]
+        }
+      ],
+      inquiries: []
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activePortfolioFilter = 'all';
+    let isWorkspaceUnlocked = sessionStorage.getItem('nexova_ws_unlocked') === 'true';
+
+    // =====================================================================
+    // STORAGE & INITIALIZATION
+    // =====================================================================
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.profile = { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) };
+          state.contact = { ...DEFAULT_STATE.contact, ...(parsed.contact || {}) };
+          if (Array.isArray(parsed.projects)) state.projects = parsed.projects;
+          if (Array.isArray(parsed.packages)) state.packages = parsed.packages;
+          if (Array.isArray(parsed.inquiries)) state.inquiries = parsed.inquiries;
+        }
+      } catch (e) {
+        console.warn('Failed to parse saved state', e);
+      }
+    }
+
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshAllUI();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-500',
+        info: 'border-cyan-500',
+        error: 'border-rose-500'
+      };
+      const icons = {
+        success: '<i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>',
+        info: '<i class="fa-solid fa-circle-info text-cyan-400 text-base"></i>',
+        error: '<i class="fa-solid fa-circle-exclamation text-rose-400 text-base"></i>'
+      };
+      el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-900 text-white border-r-4 ${colors[type] || colors.success} shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 opacity-0 translate-y-2`;
+      el.innerHTML = `${icons[type] || icons.success}<span>${message}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('nexova_ws_theme') || 'dark';
+      const isDark = saved === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('nexova_ws_theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    // Automatic Canvas Image Compression
+    function compressAndSetImage(event, targetInputId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_W = 800;
+          const scale = Math.min(1, MAX_W / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.8);
+          showToast('تم ضغط الصورة وتحميلها بنجاح!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =====================================================================
+    // PUBLIC VIEW RENDERING
+    // =====================================================================
+    function applyAccentColor() {
+      const accent = state.profile.accent || 'indigo';
+      const colorMap = {
+        indigo: { btn: 'bg-indigo-600 hover:bg-indigo-700', glow: 'bg-indigo-600/20' },
+        cyan: { btn: 'bg-cyan-600 hover:bg-cyan-700', glow: 'bg-cyan-600/20' },
+        emerald: { btn: 'bg-emerald-600 hover:bg-emerald-700', glow: 'bg-emerald-600/20' },
+        rose: { btn: 'bg-rose-600 hover:bg-rose-700', glow: 'bg-rose-600/20' },
+        amber: { btn: 'bg-amber-600 hover:bg-amber-700', glow: 'bg-amber-600/20' }
+      };
+      const cfg = colorMap[accent] || colorMap.indigo;
+      document.getElementById('glow-1').className = `absolute -top-40 -right-40 w-96 h-96 ${cfg.glow} rounded-full blur-[130px] transition-colors duration-500`;
+      document.getElementById('hero-primary-btn').className = `px-7 py-4 rounded-2xl ${cfg.btn} text-white font-extrabold text-sm sm:text-base shadow-xl transition flex items-center gap-2`;
+      document.getElementById('inq-submit-btn').className = `sm:col-span-2 py-4 px-6 rounded-2xl ${cfg.btn} text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition`;
+    }
+
+    function renderPublicHeaderAndHero() {
+      const p = state.profile;
+      const c = state.contact;
+      const igClean = (c.instagram || 'nexova_2026').replace(/^@/, '');
+      const igUrl = `https://instagram.com/${igClean}`;
+      const waClean = (c.whatsapp || '').replace(/\D/g, '');
+
+      document.title = `${p.brandName} | معرض الأعمال والمساحة الشخصية`;
+      document.getElementById('nav-brand-name').textContent = p.brandName;
+      document.getElementById('nav-subtitle').textContent = p.subtitle;
+      document.getElementById('card-brand-name').textContent = p.brandName;
+      document.getElementById('card-role-label').textContent = p.subtitle;
+      document.getElementById('footer-brand').textContent = p.brandName;
+
+      document.getElementById('hero-title').textContent = p.headline;
+      document.getElementById('hero-bio').textContent = p.bio;
+      document.getElementById('hero-profile-img').src = p.avatar || 'https://placehold.co/200x200/4f46e5/ffffff?text=NX';
+
+      document.getElementById('stat-projects').textContent = p.statProjects;
+      document.getElementById('stat-clients').textContent = p.statClients;
+      document.getElementById('stat-years').textContent = p.statYears;
+
+      document.getElementById('nav-ig-btn').href = igUrl;
+      document.getElementById('hero-ig-btn').href = igUrl;
+      document.getElementById('footer-ig-link').href = igUrl;
+      document.getElementById('nav-ig-handle').textContent = `@${igClean}`;
+      document.getElementById('card-ig-display').textContent = `@${igClean}`;
+      document.getElementById('footer-ig-text').textContent = `@${igClean}`;
+
+      const waBtn = document.getElementById('hero-wa-btn');
+      if (waClean) {
+        waBtn.href = `https://wa.me/${waClean}`;
+        waBtn.classList.remove('hidden');
+      } else {
+        waBtn.classList.add('hidden');
+      }
+
+      applyAccentColor();
+    }
+
+    function setPortfolioFilter(cat) {
+      activePortfolioFilter = cat;
+      document.querySelectorAll('.port-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-md transition shrink-0';
+        } else {
+          btn.className = 'port-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition shrink-0';
+        }
+      });
+      renderPublicPortfolio();
+    }
+
+    function renderPublicPortfolio() {
+      const grid = document.getElementById('public-portfolio-grid');
+      const items = activePortfolioFilter === 'all'
+        ? state.projects
+        : state.projects.filter(item => item.category === activePortfolioFilter);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-bold">لا توجد مشاريع في هذا القسم حالياً.</div>`;
+        return;
+      }
+
+      const catLabels = {
+        web: { text: '🌐 موقع / متجر إلكتروني', cls: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30' },
+        video: { text: '🎬 مونتاج فيديو', cls: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30' },
+        logo: { text: '🎨 شعار وهوية', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' }
+      };
+
+      grid.innerHTML = items.map(item => {
+        const badge = catLabels[item.category] || catLabels.web;
+        return `
+          <article class="group rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="relative h-52 bg-slate-800 overflow-hidden">
+                <img src="${item.image}" alt="${item.title}"
+                     onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=${encodeURIComponent(item.title)}'"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                ${item.category === 'video' ? `
+                  <button onclick="openMediaPreview('${item.id}')" class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                    <span class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center text-lg shadow-lg group-hover:scale-110 transition">
+                      <i class="fa-solid fa-play mr-[-2px]"></i>
+                    </span>
+                  </button>
+                ` : ''}
+              </div>
+              <div class="p-5 space-y-2.5">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold border ${badge.cls}">${badge.text}</span>
+                <h3 class="text-lg font-black group-hover:text-indigo-500 transition">${item.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${item.description}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-en text-[10px] font-bold">${t}</span>`).join('')}
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="openMediaPreview('${item.id}')"
+                        class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-eye"></i>
+                  <span>${item.category === 'video' ? 'تشغيل الفيديو' : 'معاينة العمل'}</span>
+                </button>
+                <a href="#inquiry-section" onclick="preselectInquiryService('${item.title}')"
+                   class="py-2.5 px-3 rounded-xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-600 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>اطلب مثله</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPublicPackages() {
+      const grid = document.getElementById('public-packages-grid');
+      const select = document.getElementById('inq-service');
+
+      grid.innerHTML = state.packages.map(pkg => {
+        if (pkg.featured) {
+          return `
+            <div class="relative rounded-3xl p-7 bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 text-white border-2 border-indigo-500 shadow-2xl flex flex-col justify-between space-y-6">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-xs font-black shadow-lg">
+                ⭐ الأكثر طلباً
+              </div>
+              <div class="space-y-4 pt-2">
+                <h3 class="text-2xl font-black">${pkg.title}</h3>
+                <div class="text-2xl font-black font-en text-cyan-400">${pkg.price}</div>
+                <p class="text-xs text-slate-300">${pkg.subtitle || ''}</p>
+                <ul class="space-y-3 text-sm pt-3 border-t border-white/10">
+                  ${(pkg.features || []).map(f => `<li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400"></i><span>${f}</span></li>`).join('')}
+                </ul>
+              </div>
+              <a href="#inquiry-section" onclick="preselectInquiryService('${pkg.title}')"
+                 class="w-full py-4 rounded-2xl bg-gradient-to-l from-indigo-500 to-cyan-500 hover:opacity-95 text-white font-black text-sm text-center shadow-lg transition">
+                اطلب هذه الباقة الآن 🚀
+              </a>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-3xl p-7 bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-6 shadow-sm">
+            <div class="space-y-4">
+              <h3 class="text-xl font-black">${pkg.title}</h3>
+              <div class="text-2xl font-black font-en text-indigo-500">${pkg.price}</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${pkg.subtitle || ''}</p>
+              <ul class="space-y-3 text-sm pt-3 border-t border-slate-100 dark:border-slate-800">
+                ${(pkg.features || []).map(f => `<li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500"></i><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <a href="#inquiry-section" onclick="preselectInquiryService('${pkg.title}')"
+               class="w-full py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-extrabold text-sm text-center transition">
+              اختر هذه الباقة
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      // Sync Inquiry Service Dropdown Options
+      const baseOptions = [
+        'تصميم متجر إلكتروني / موقع ويب',
+        'مونتاج فيديو إعلاني / Reels',
+        'تصميم شعار وهوية بصرية'
+      ];
+      const pkgOptions = state.packages.map(p => p.title);
+      const allOpts = [...new Set([...pkgOptions, ...baseOptions])];
+      select.innerHTML = allOpts.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+    }
+
+    function preselectInquiryService(label) {
+      const select = document.getElementById('inq-service');
+      const exists = Array.from(select.options).some(o => o.value === label);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label;
+        select.prepend(opt);
+      }
+      select.value = label;
+    }
+
+    // Extract YouTube Embed URL if applicable
+    function getYouTubeEmbed(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1` : null;
+    }
+
+    function openMediaPreview(id) {
+      const item = state.projects.find(p => p.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('media-preview-modal');
+      const box = document.getElementById('media-preview-box');
+      const ytEmbed = item.category === 'video' ? getYouTubeEmbed(item.link) : null;
+
+      const mediaContent = ytEmbed
+        ? `<div class="aspect-video w-full bg-black"><iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`
+        : `<div class="h-72 sm:h-80 bg-slate-800"><img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" /></div>`;
+
+      box.innerHTML = `
+        <div class="relative">
+          ${mediaContent}
+          <button onclick="closeMediaPreview()" class="absolute top-3 left-3 w-9 h-9 rounded-xl bg-slate-950/80 text-white flex items-center justify-center hover:bg-rose-500 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4">
+          <h3 class="text-2xl font-black">${item.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.description}</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#inquiry-section" onclick="closeMediaPreview(); preselectInquiryService('مشروع مشابه لـ: ${item.title}');"
+               class="flex-1 py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold text-center transition">
+              اطلب مشروعاً مشابهاً الآن
+            </a>
+            ${item.link ? `
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+                 class="py-3 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold flex items-center gap-2 transition">
+                <span>فتح الرابط الخارجي</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMediaPreview() {
+      const modal = document.getElementById('media-preview-modal');
+      document.getElementById('media-preview-box').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Submit Client Inquiry directly to Personal Workspace Dashboard
+    function submitClientInquiry(event) {
+      event.preventDefault();
+      const inquiry = {
+        id: 'INQ-' + Math.floor(1000 + Math.random() * 9000),
+        clientName: document.getElementById('inq-name').value.trim(),
+        service: document.getElementById('inq-service').value,
+        phone: document.getElementById('inq-phone').value.trim(),
+        social: document.getElementById('inq-social').value.trim(),
+        details: document.getElementById('inq-details').value.trim(),
+        status: 'جديد',
+        date: new Date().toLocaleString('ar-DZ')
+      };
+
+      state.inquiries.unshift(inquiry);
+      saveAppState();
+      event.target.reset();
+      showToast(`تم إرسال طلبك (${inquiry.id}) بنجاح! سأتواصل معك في أقرب وقت.`);
+    }
+
+    function sendInquiryDirectInstagram() {
+      const name = document.getElementById('inq-name').value.trim() || 'عميل جديد';
+      const service = document.getElementById('inq-service').value;
+      const details = document.getElementById('inq-details').value.trim();
+      const igClean = (state.contact.instagram || 'nexova_2026').replace(/^@/, '');
+
+      const msg = `مرحباً ${state.profile.brandName} 👋\nأرغب في طلب خدمة:\n📌 الخدمة: ${service}\n👤 الاسم / المشروع: ${name}${details ? `\n📝 التفاصيل: ${details}` : ''}`;
+      copyTextToClipboard(msg);
+      showToast(`تم نسخ تفاصيل طلبك! جاري فتح إنستغرام @${igClean}...`, 'info');
+      setTimeout(() => window.open(`https://instagram.com/${igClean}`, '_blank', 'noopener,noreferrer'), 650);
+    }
+
+    // =====================================================================
+    // PERSONAL WORKSPACE AUTHENTICATION & NAVIGATION
+    // =====================================================================
+    function updateWorkspaceNavState() {
+      const lockIcon = document.getElementById('workspace-lock-icon');
+      const label = document.getElementById('workspace-btn-label');
+      const badge = document.getElementById('unread-inquiries-badge');
+      const newCount = state.inquiries.filter(i => i.status === 'جديد').length;
+
+      lockIcon.className = isWorkspaceUnlocked ? 'fa-solid fa-sliders' : 'fa-solid fa-lock';
+      label.textContent = isWorkspaceUnlocked ? 'لوحة التحكم' : 'مساحتي الشخصية';
+
+      if (newCount > 0) {
+        badge.textContent = newCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function handleWorkspaceAccess() {
+      if (isWorkspaceUnlocked) {
+        switchMainView('workspace');
+      } else {
+        document.getElementById('login-pass-input').value = '';
+        const modal = document.getElementById('login-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('login-pass-input').focus(), 100);
+      }
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitWorkspaceLogin(event) {
+      event.preventDefault();
+      const entered = document.getElementById('login-pass-input').value.trim();
+      const expected = state.contact.adminPassword || 'admin2026';
+
+      if (entered === expected) {
+        isWorkspaceUnlocked = true;
+        sessionStorage.setItem('nexova_ws_unlocked', 'true');
+        closeLoginModal();
+        updateWorkspaceNavState();
+        switchMainView('workspace');
+        showToast('أهلاً بك في مساحتك الشخصية!');
+      } else {
+        showToast('كلمة المرور غير صحيحة!', 'error');
+      }
+    }
+
+    function lockWorkspace() {
+      isWorkspaceUnlocked = false;
+      sessionStorage.removeItem('nexova_ws_unlocked');
+      updateWorkspaceNavState();
+      switchMainView('public');
+      showToast('تم تسجيل الخروج وقفل المساحة الشخصية', 'info');
+    }
+
+    function switchMainView(view) {
+      const pubView = document.getElementById('public-portfolio-view');
+      const wsView = document.getElementById('workspace-dashboard-view');
+      const pubLinks = document.getElementById('public-nav-links');
+
+      if (view === 'workspace' && isWorkspaceUnlocked) {
+        pubView.classList.add('hidden');
+        pubLinks.classList.add('hidden');
+        wsView.classList.remove('hidden');
+        renderDashboardAll();
+      } else {
+        wsView.classList.add('hidden');
+        pubView.classList.remove('hidden');
+        pubLinks.classList.remove('hidden');
+        pubLinks.classList.add('lg:flex');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDashTab(tabName) {
+      document.querySelectorAll('.dash-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`dpanel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.dash-nav-btn').forEach(btn => {
+        if (btn.id === `dtab-${tabName}`) {
+          btn.className = 'dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 text-white transition';
+        } else {
+          btn.className = 'dash-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        }
+      });
+    }
+
+    // =====================================================================
+    // DASHBOARD RENDERING & CRUD OPERATIONS
+    // =====================================================================
+    function renderDashboardAll() {
+      const newInqCount = state.inquiries.filter(i => i.status === 'جديد').length;
+
+      // Overview KPIs & Sidebar Counts
+      document.getElementById('ov-total-projects').textContent = state.projects.length;
+      document.getElementById('ov-total-packages').textContent = state.packages.length;
+      document.getElementById('ov-total-inquiries').textContent = state.inquiries.length;
+      document.getElementById('ov-new-inquiries').textContent = newInqCount;
+
+      document.getElementById('side-count-projects').textContent = state.projects.length;
+      document.getElementById('side-count-packages').textContent = state.packages.length;
+      document.getElementById('side-count-inquiries').textContent = newInqCount;
+
+      // Populate Profile Form
+      document.getElementById('pf-brand-name').value = state.profile.brandName;
+      document.getElementById('pf-subtitle').value = state.profile.subtitle;
+      document.getElementById('pf-headline').value = state.profile.headline;
+      document.getElementById('pf-bio').value = state.profile.bio;
+      document.getElementById('pf-avatar').value = state.profile.avatar;
+      document.getElementById('pf-stat-projects').value = state.profile.statProjects;
+      document.getElementById('pf-stat-clients').value = state.profile.statClients;
+      document.getElementById('pf-stat-years').value = state.profile.statYears;
+      document.getElementById('pf-accent').value = state.profile.accent || 'indigo';
+
+      // Populate Contact & Security Form
+      document.getElementById('sec-ig').value = state.contact.instagram.replace(/^@/, '');
+      document.getElementById('sec-wa').value = state.contact.whatsapp || '';
+      document.getElementById('sec-email').value = state.contact.email || '';
+      document.getElementById('sec-password').value = state.contact.adminPassword || 'admin2026';
+
+      renderDashProjects();
+      renderDashPackages();
+      renderDashInquiries();
+    }
+
+    // Save Profile Form
+    function saveProfileForm(event) {
+      event.preventDefault();
+      state.profile.brandName = document.getElementById('pf-brand-name').value.trim();
+      state.profile.subtitle = document.getElementById('pf-subtitle').value.trim();
+      state.profile.headline = document.getElementById('pf-headline').value.trim();
+      state.profile.bio = document.getElementById('pf-bio').value.trim();
+      state.profile.avatar = document.getElementById('pf-avatar').value.trim();
+      state.profile.statProjects = document.getElementById('pf-stat-projects').value.trim();
+      state.profile.statClients = document.getElementById('pf-stat-clients').value.trim();
+      state.profile.statYears = document.getElementById('pf-stat-years').value.trim();
+      state.profile.accent = document.getElementById('pf-accent').value;
+
+      saveAppState();
+      showToast('تم تحديث ملفك الشخصي وهوية الموقع بنجاح!');
+    }
+
+    // Projects CRUD
+    function renderDashProjects() {
+      const container = document.getElementById('dash-projects-list');
+      if (state.projects.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-center py-8 text-slate-400">لا توجد مشاريع مضافة بعد.</p>`;
+        return;
+      }
+
+      const catNames = { web: 'مواقع ومتاجر', video: 'مونتاج فيديو', logo: 'شعارات' };
+      container.innerHTML = state.projects.map(p => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex gap-3.5 items-center">
+          <img src="${p.image}" alt="${p.title}"
+               onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=Work'"
+               class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500">${catNames[p.category] || p.category}</span>
+            <h4 class="font-bold text-sm truncate mt-1">${p.title}</h4>
+            <p class="text-[11px] text-slate-500 truncate">${p.description}</p>
+          </div>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            <button onclick="openProjectFormModal('${p.id}')" class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white flex items-center justify-center transition" title="تعديل">
+              <i class="fa-solid fa-pen text-xs"></i>
+            </button>
+            <button onclick="deleteProjectItem('${p.id}')" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white flex items-center justify-center transition" title="حذف">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectFormModal(editId = null) {
+      const modal = document.getElementById('project-form-modal');
+      if (editId) {
+        const item = state.projects.find(p => p.id === editId);
+        if (!item) return;
+        document.getElementById('proj-modal-heading').textContent = 'تعديل المشروع';
+        document.getElementById('edit-proj-id').value = item.id;
+        document.getElementById('pj-title').value = item.title;
+        document.getElementById('pj-cat').value = item.category;
+        document.getElementById('pj-desc').value = item.description;
+        document.getElementById('pj-image').value = item.image;
+        document.getElementById('pj-link').value = item.link || '';
+        document.getElementById('pj-tags').value = (item.tags || []).join(', ');
+      } else {
+        document.getElementById('proj-modal-heading').textContent = 'إضافة مشروع جديد إلى المعرض';
+        document.getElementById('edit-proj-id').value = '';
+        document.getElementById('pj-title').value = '';
+        document.getElementById('pj-cat').value = 'web';
+        document.getElementById('pj-desc').value = '';
+        document.getElementById('pj-image').value = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80';
+        document.getElementById('pj-link').value = '';
+        document.getElementById('pj-tags').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectFormModal() {
+      const modal = document.getElementById('project-form-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveProjectItem(event) {
+      event.preventDefault();
+      const editId = document.getElementById('edit-proj-id').value;
+      const tagsRaw = document.getElementById('pj-tags').value.trim();
+      const tagsArr = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ['2026'];
+
+      const payload = {
+        id: editId || 'prj-' + Date.now(),
+        title: document.getElementById('pj-title').value.trim(),
+        category: document.getElementById('pj-cat').value,
+        description: document.getElementById('pj-desc').value.trim(),
+        image: document.getElementById('pj-image').value.trim() || 'https://placehold.co/600x400/1e293b/ffffff?text=Project',
+        link: document.getElementById('pj-link').value.trim(),
+        tags: tagsArr
+      };
+
+      if (editId) {
+        const idx = state.projects.findIndex(p => p.id === editId);
+        if (idx !== -1) state.projects[idx] = payload;
+        showToast('تم تحديث المشروع بنجاح');
+      } else {
+        state.projects.unshift(payload);
+        showToast('تمت إضافة المشروع إلى معرض أعمالك');
+      }
+
+      saveAppState();
+      closeProjectFormModal();
+    }
+
+    function deleteProjectItem(id) {
+      state.projects = state.projects.filter(p => p.id !== id);
+      saveAppState();
+      showToast('تم حذف المشروع', 'info');
+    }
+
+    // Packages CRUD
+    function renderDashPackages() {
+      const container = document.getElementById('dash-packages-list');
+      container.innerHTML = state.packages.map(pkg => `
+        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border ${pkg.featured ? 'border-indigo-500' : 'border-slate-200 dark:border-slate-700/70'} flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-black text-base">${pkg.title}</h4>
+              ${pkg.featured ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500 text-white font-bold">مميزة</span>' : ''}
+            </div>
+            <p class="font-en font-extrabold text-indigo-500 text-sm mt-1">${pkg.price}</p>
+            <p class="text-xs text-slate-500 mt-1">${pkg.subtitle || ''}</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 mt-3 space-y-1">
+              ${(pkg.features || []).map(f => `<li>• ${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+            <button onclick="openPackageFormModal('${pkg.id}')" class="flex-1 py-2 rounded-xl bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white text-xs font-bold transition">تعديل الباقة</button>
+            <button onclick="deletePackageItem('${pkg.id}')" class="px-3 py-2 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white text-xs font-bold transition">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPackageFormModal(editId = null) {
+      const modal = document.getElementById('package-form-modal');
+      if (editId) {
+        const pkg = state.packages.find(p => p.id === editId);
+        if (!pkg) return;
+        document.getElementById('pkg-modal-heading').textContent = 'تعديل الباقة';
+        document.getElementById('edit-pkg-id').value = pkg.id;
+        document.getElementById('pk-title').value = pkg.title;
+        document.getElementById('pk-price').value = pkg.price;
+        document.getElementById('pk-subtitle').value = pkg.subtitle || '';
+        document.getElementById('pk-featured').value = pkg.featured ? 'true' : 'false';
+        document.getElementById('pk-features').value = (pkg.features || []).join('\n');
+      } else {
+        document.getElementById('pkg-modal-heading').textContent = 'إضافة باقة خدمات جديدة';
+        document.getElementById('edit-pkg-id').value = '';
+        document.getElementById('pk-title').value = '';
+        document.getElementById('pk-price').value = '';
+        document.getElementById('pk-subtitle').value = '';
+        document.getElementById('pk-featured').value = 'false';
+        document.getElementById('pk-features').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePackageFormModal() {
+      const modal = document.getElementById('package-form-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePackageItem(event) {
+      event.preventDefault();
+      const editId = document.getElementById('edit-pkg-id').value;
+      const featuresArr = document.getElementById('pk-features').value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      const payload = {
+        id: editId || 'pkg-' + Date.now(),
+        title: document.getElementById('pk-title').value.trim(),
+        price: document.getElementById('pk-price').value.trim(),
+        subtitle: document.getElementById('pk-subtitle').value.trim(),
+        featured: document.getElementById('pk-featured').value === 'true',
+        features: featuresArr
+      };
+
+      if (editId) {
+        const idx = state.packages.findIndex(p => p.id === editId);
+        if (idx !== -1) state.packages[idx] = payload;
+        showToast('تم تحديث الباقة بنجاح');
+      } else {
+        state.packages.push(payload);
+        showToast('تمت إضافة الباقة الجديدة');
+      }
+
+      saveAppState();
+      closePackageFormModal();
+    }
+
+    function deletePackageItem(id) {
+      state.packages = state.packages.filter(p => p.id !== id);
+      saveAppState();
+      showToast('تم حذف الباقة', 'info');
+    }
+
+    // Inquiries Management
+    function renderDashInquiries() {
+      const container = document.getElementById('dash-inquiries-list');
+      if (state.inquiries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-400 space-y-2">
+            <i class="fa-solid fa-inbox text-3xl"></i>
+            <p class="text-sm font-bold">لا توجد طلبات واردة من الزوار بعد</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.inquiries.map(inq => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-en font-extrabold text-xs px-2.5 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-500">${inq.id}</span>
+              <span class="font-black text-sm">${inq.clientName}</span>
+              <span class="text-xs font-bold text-cyan-500">• ${inq.service}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+              <span class="font-en" dir="ltr"><i class="fa-solid fa-phone ml-1 text-emerald-500"></i>${inq.phone}</span>
+              ${inq.social ? `<span class="font-en text-pink-500"><i class="fa-brands fa-instagram ml-1"></i>${inq.social}</span>` : ''}
+              <span>${inq.date}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900/70 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/50">
+              ${inq.details}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select onchange="updateInquiryStatus('${inq.id}', this.value)"
+                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="جديد" ${inq.status === 'جديد' ? 'selected' : ''}>🆕 جديد</option>
+              <option value="قيد التنفيذ" ${inq.status === 'قيد التنفيذ' ? 'selected' : ''}>⚙️ قيد التنفيذ</option>
+              <option value="مكتمل" ${inq.status === 'مكتمل' ? 'selected' : ''}>✅ مكتمل</option>
+              <option value="ملغي" ${inq.status === 'ملغي' ? 'selected' : ''}>❌ ملغي</option>
+            </select>
+            <button onclick="copyInquiryText('${inq.id}')" title="نسخ بيانات العميل"
+                    class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-copy text-xs"></i>
+            </button>
+            <button onclick="deleteInquiryItem('${inq.id}')" title="حذف الطلب"
+                    class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateInquiryStatus(id, newStatus) {
+      const item = state.inquiries.find(i => i.id === id);
+      if (item) {
+        item.status = newStatus;
+        saveAppState();
+        showToast(`تم تحديث حالة الطلب إلى "${newStatus}"`);
+      }
+    }
+
+    function copyInquiryText(id) {
+      const inq = state.inquiries.find(i => i.id === id);
+      if (!inq) return;
+      const txt = `طلب ${inq.id}\nالعميل: ${inq.clientName}\nالخدمة: ${inq.service}\nالهاتف: ${inq.phone}\nالحساب: ${inq.social || '-'}\nالتفاصيل: ${inq.details}`;
+      copyTextToClipboard(txt);
+      showToast('تم نسخ بيانات الطلب إلى الحافظة');
+    }
+
+    function deleteInquiryItem(id) {
+      state.inquiries = state.inquiries.filter(i => i.id !== id);
+      saveAppState();
+      showToast('تم حذف الطلب', 'info');
+    }
+
+    // Contact, Security & Backup
+    function saveContactAndSecurity(event) {
+      event.preventDefault();
+      state.contact.instagram = document.getElementById('sec-ig').value.trim().replace(/^@/, '') || 'nexova_2026';
+      state.contact.whatsapp = document.getElementById('sec-wa').value.trim();
+      state.contact.email = document.getElementById('sec-email').value.trim();
+      state.contact.adminPassword = document.getElementById('sec-password').value.trim() || 'admin2026';
+
+      saveAppState();
+      showToast('تم حفظ إعدادات التواصل والأمان بنجاح!');
+    }
+
+    function exportAllDataJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nexova-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية بنجاح');
+    }
+
+    function importAllDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.profile && parsed.projects) {
+            state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+            saveAppState();
+            showToast('تم استيراد البيانات وتحديث الموقع بالكامل!');
+          } else {
+            showToast('ملف JSON غير مطابق لصيغة البورتفوليو', 'error');
+          }
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToFactoryDefaults() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveAppState();
+      showToast('تمت استعادة البيانات الافتراضية للموقع', 'info');
+    }
+
+    // Master UI Sync
+    function refreshAllUI() {
+      renderPublicHeaderAndHero();
+      renderPublicPortfolio();
+      renderPublicPackages();
+      updateWorkspaceNavState();
+      if (isWorkspaceUnlocked) {
+        renderDashboardAll();
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadAppState();
+      refreshAllUI();
+    });
+  </script>
+</body>
+</html>
+```
